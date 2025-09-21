@@ -1,0 +1,59 @@
+<div class="flex h-screen bg-slate-50 font-sans">
+  <!-- Sidebar -->
+  <app-sidebar 
+    [groups]="checklistGroups()"
+    [progress]="progress()"
+    (groupSelected)="scrollToGroup($event)"
+    [isOpenOnMobile]="isSidebarOpen()"
+    (closeOnMobile)="isSidebarOpen.set(false)"
+  />
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-screen overflow-y-hidden min-h-0">
+    <!-- Content Header -->
+    <app-content-header 
+      [totalCount]="totalItemsCount()"
+      [completedCount]="completedItemsCount()"
+      (generateSummary)="generateSummary()"
+      (resetAll)="resetAllProgress()"
+      (menuClicked)="isSidebarOpen.set(true)"
+      [geminiApiKeyMissing]="geminiApiKeyMissing()"
+    />
+
+    <!-- Scrollable Content Area -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+      <div class="space-y-12 max-w-4xl mx-auto">
+        <!-- Checklist Groups -->
+        @for (group of checklistGroups(); track group.id) {
+          <div [id]="group.sanitizedId" class="scroll-mt-4">
+            <app-checklist-group 
+              [group]="group" 
+              (itemResetRequested)="handleRequestStatusChange($event)"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals and Toasts (Overlays) -->
+  <app-summary-modal 
+    [show]="showSummaryModal()"
+    [summary]="summaryContent()"
+    [loading]="isSummaryLoading()"
+    (close)="showSummaryModal.set(false)"
+  />
+  
+  <app-confirmation-modal 
+    [show]="showConfirmationModal()"
+    title="Konfirmasi Reset Item"
+    message="Apakah Anda yakin ingin mereset item ini? Semua catatan dan file yang dilampirkan akan dihapus secara permanen."
+    (confirm)="confirmStatusReset()"
+    (cancel)="closeConfirmationModal()"
+  />
+
+  <app-toast 
+    [show]="showToast()"
+    [message]="toastMessage()"
+  />
+</div>

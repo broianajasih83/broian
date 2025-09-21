@@ -1,0 +1,26 @@
+<div class="relative w-16 h-16">
+  <svg class="w-full h-full" viewBox="0 0 64 64">
+    <circle
+      class="text-gray-200"
+      stroke-width="8"
+      stroke="currentColor"
+      fill="transparent"
+      [attr.r]="getRadius"
+      cx="32"
+      cy="32"
+    />
+    <circle
+      class="text-indigo-600"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke="currentColor"
+      fill="transparent"
+      [attr.r]="getRadius"
+      cx="32"
+      cy="32"
+      [style.stroke-dasharray]="getCircumference"
+      [style.stroke-dashoffset]="strokeDashoffset()"
+      style="transition: stroke-dashoffset 0.5s ease-out; transform: rotate(-90deg); transform-origin: 50% 50%;"
+    />
+  </svg>
+</div>
